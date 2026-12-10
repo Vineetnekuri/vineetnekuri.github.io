@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nekuri Vineet — Design Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a defence-hardware product page: terse, confident, nothing decorative; the machines carry it.
+   IDEA: each machine gets its own dark stage, like a product reveal, with a spec sheet beneath it.
+   PICTURE: the live 3D model, lit on near-black, filling the full width of the screen.
+   COLOUR and TYPE: near-black ground, white type, one signal orange for numbers and focus; Inter Tight uppercase titles, Inter text, JetBrains Mono labels.
+   LAYOUT: fixed thin top bar, full-height opening statement, then full-bleed project sections with numbered headers, stage, spec table and view strip. */
+:root{color-scheme:dark;--bg:#050506;--bg2:#0d0e10;--ink:#f3f4f5;--mut:#8b9097;--dim:#5a5f66;--line:#24272b;--acc:#ff6a1a}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:.98;margin:0;text-wrap:balance}
+.mono,.spec dt,.bar nav a,.lbl,button,.tags li,figcaption{font-family:"JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,20px)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;background:rgba(5,5,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px}
+.bar b{font:700 15px "Inter Tight";letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.bar nav a{font-size:11px;color:var(--mut);text-decoration:none;padding:12px 10px;white-space:nowrap}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink);outline:none}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 9vh;background:radial-gradient(120% 80% at 70% 20%,#16181c 0%,var(--bg) 60%)}
+.hero h1{font-size:clamp(56px,11vw,168px)}
+.hero p{max-width:46ch;color:var(--mut);font-size:clamp(17px,1.6vw,21px);margin:28px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.stats div{padding:18px 16px 0 0}
+.stats b{display:block;font:600 clamp(28px,3.4vw,44px)/1 "Inter Tight";color:var(--ink)}
+.stats span{font:400 11px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.proj{border-top:1px solid var(--line);padding-top:clamp(56px,8vw,112px)}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 48px;align-items:end}
+.idx{display:block;color:var(--acc);font-size:12px;margin-bottom:18px}
+.phead h2{font-size:clamp(36px,5.2vw,72px)}
+.phead p{color:var(--mut);font-size:18px;margin:0;max-width:48ch}
+.stage{position:relative;height:clamp(380px,72vh,760px);margin-top:clamp(28px,4vw,48px);overflow:hidden;touch-action:none;background:radial-gradient(60% 70% at 50% 55%,#1c1f23 0%,#0b0c0e 62%,var(--bg) 100%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:12px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:20px}
+.vlabel{position:absolute;left:max(4vw,20px);bottom:18px;font:11px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.ctl{position:absolute;right:max(4vw,20px);bottom:12px;display:flex;gap:8px}
+button{font-size:11px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:rgba(5,5,6,.6);color:var(--mut);cursor:pointer}
+button:hover{color:var(--ink);border-color:var(--dim)}
+button[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+button:focus-visible,.gal:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;padding-top:clamp(36px,5vw,64px)}
+.pbody p{margin:0 0 16px;color:#c6c9cd;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{font-size:10.5px;color:var(--mut);border:1px solid var(--line);padding:6px 10px}
+.spec{margin:0;border-top:1px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec dt{font-size:11px;color:var(--mut);padding-top:3px}
+.spec dd{margin:0;font:500 17px "Inter Tight";color:var(--ink)}
+.vhead{display:flex;justify-content:space-between;align-items:center;margin:clamp(40px,5vw,64px) 0 14px}
+.vhead .lbl{font-size:11px;color:var(--mut)}
+.nav2{display:flex;gap:6px}
+.nav2 button{width:44px;padding:0;font-size:16px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:clamp(56px,8vw,112px);scrollbar-width:none}
+.gal figure{flex:0 0 min(80%,520px);margin:0;scroll-snap-align:start;background:#eceded}
+.gal img{display:block;width:100%;height:300px;object-fit:contain;padding:14px;mix-blend-mode:multiply}
+.gal figure.photo img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.pvid{margin:0 0 clamp(32px,5vw,64px)}.pvid video{display:block;width:100%;aspect-ratio:16/9;background:#000}.pvid figcaption{font-size:10.5px;color:var(--mut);padding:10px 0 0}
+.gal figcaption{font-size:10.5px;color:var(--mut);background:var(--bg);padding:10px 0 0}
+.profile{border-top:1px solid var(--line);padding:clamp(56px,8vw,112px) 0;background:var(--bg2)}
+.profile h2,.contact h2{font-size:clamp(32px,4.4vw,56px)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.pgrid h3{font-size:14px;letter-spacing:.06em;color:var(--acc);margin-bottom:12px}
+.pgrid p,.pgrid li{color:#c6c9cd}.pgrid ul{margin:0;padding-left:18px}
+.contact{padding:clamp(56px,8vw,112px) 0}
+.contact dl{margin:28px 0 0;max-width:560px}
+.contact dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.blank{display:inline-block;min-width:220px;border-bottom:1px solid var(--line);height:1.2em}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font:11px "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:860px){.phead,.pbody{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
+@media(max-width:600px){.gal img{height:220px}.ctl{bottom:auto;top:12px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><b>Nekuri Vineet</b><nav aria-label="Projects"><a href="#wcr">SCALER v3</a><a href="#battery">Pouch cells</a><a href="#nitrk">GPR test bed</a><a href="#breast">Medical</a><a href="#pura">PURA</a><a href="#wcr4">SCALER</a><a href="#dds">DDS</a><a href="#pa">Amplifier</a><a href="#bbb">BeagleBone</a><a href="#profile">Profile</a><a href="#contact">Contact</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="idx mono">Nekuri Vineet · Mechanical design engineer: robotics, mechatronics and electronic enclosure design</span>
+  <h1>Machines that<br>climb, scan<br>and position.</h1>
+  <p>Nine designs taken from concept to built hardware: wall-climbing inspection robots, GPR scanners, a pouch-cell dismantling station, a medical positioning stage and electronic enclosures in sheet metal, machined aluminium and multi-colour print.</p>
+  <div class="stats"><div><b>09</b><span>Projects</span></div><div><b>5,700+</b><span>Parts in the models</span></div><div><b>3D</b><span>Turn and zoom every model</span></div></div>
+</div></section>
+
+<main id="work"></main>
+
+<section class="profile" id="profile"><div class="wrap">
+  <span class="idx mono">Profile</span>
+  <h2>Design from<br>concept to assembly</h2>
+  <div class="pgrid">
+    <div><h3>Focus</h3><p>Mechanical design of robots, machines and electronic enclosures: adhesion systems for wall-climbing robots, precision motion stages, compact drivetrains, and housings in sheet metal, machined aluminium and 3D print. I take designs from concept through to built, tested hardware.</p><p>In these projects the electronics (schematics and PCBs) were designed by a colleague; connector and interface choices were made together.</p></div>
+    <div><h3>Education and work</h3><ul><li>MS by Research in Robotics, Department of Engineering Design, IIT Madras (ongoing), guided by Prof. Bijo Sebastian: research on adhesion for non-magnetic wall-climbing inspection robots</li><li>Mechanical design engineer, Aavrtti Technologies, Chennai</li></ul></div>
+    <div><h3>Tools and methods</h3><ul><li>CAD: Autodesk Fusion (current), SolidWorks, PTC Creo, Onshape</li><li>Analysis: hand calculations and static structural checks; some CFD</li><li>Manufacturing: sheet metal, CNC machining, FDM (multi-colour, TPU) and SLS printing</li><li>Design for assembly and field service</li></ul></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <span class="idx mono">Contact</span>
+  <h2>Get in touch</h2>
+  <dl class="spec">
+    <div><dt>Email</dt><dd><a href="mailto:nekurivineet@gmail.com">nekurivineet@gmail.com</a></dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+919043186199">+91 90431 86199</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><span class="blank"></span></dd></div>
+  </dl>
+</div></section>
+
+<footer><div class="wrap">3D models are reduced-detail display versions, shown for illustration only.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const PROJECTS = [{
+  id: "wcr", title: "Wall-climbing GPR inspection robot (SCALER v3)",
+  lead: "The third version of SCALER: a suction crawler that carries a ground-penetrating radar up vertical concrete and scans it in a raster pattern to find spalling.",
+  body: [
+    "The structure is built from 2 mm carbon-fibre sheets that slot together like an interlocking box, so it is stiff inside and smooth outside. A ducted fan holds the robot to the wall using the Bernoulli effect, and two timing-belt tracks drive it with skid steering. Carbon-fibre tubes along each side stiffen the frame and keep the belts running parallel.",
+    "The pair of GPR antennas rides on an X-gantry across the front, so the robot scans the wall strip by strip as it climbs. The radar electronics sit in an enclosure at the rear, and tabs at the front and back carry a hole pattern for mounting other payloads.",
+    "I designed the mechanics, the adhesion system and the integration; a colleague designed the electronics. Tested on vertical concrete about two years ago, it worked but was limited to flat walls, drew a lot of power and carried only 2 kg. Those limits led to the next SCALER, with a centrifugal fan and pure negative pressure."
+  ],
+  facts: [["Overall envelope","96 × 57 × 19 cm"],["Structure","2 mm carbon fibre, interlocking"],["Adhesion","EDF, Bernoulli effect"],["Payload","2 kg"],["Tested on","Vertical concrete"]],
+  tags: ["Carbon-fibre structure","Interlocking sheet design","EDF suction","Raster scan gantry","Payload integration"],
+  model: "models/wcr.gz", manifest: "models/wcr.json",
+  views: [["img/wcr_photo_side.jpg","Built robot, side","photo"],["img/wcr_photo_front.jpg","Built robot, front","photo"],["img/wcr_photo_top.jpg","Built robot, top","photo"],["img/wcr_iso_top_right.jpg","Isometric, payload side"],["img/wcr_iso_top_left.jpg","Isometric, antenna side"],["img/wcr_top.jpg","Top view"],["img/wcr_front.jpg","Side view"]]
+}, {
+  id: "battery", title: "Pouch-cell dismantling station",
+  lead: "An automated station that opens lithium pouch cells for recycling, designed to run inside an inert-gas chamber so a short in a charged cell cannot start a fire.",
+  body: [
+    "In the full line a cobot takes cells out of a battery pack and hands them over. The station grips each pouch and lays it flat on the cutting bed, adjusts its position, and brings a tool-steel blade down to cut it open. Two stepper motors drive the blade in sync, so it cuts thick pouches cleanly.",
+    "As the cutter lifts, suction cups above and below peel the pouch open, and a third gripper reaches in and removes the contents. The professor set what each stage had to do; I worked out how, choosing low-cost actuators that still gave good precision and designing the grippers and fingers in-house around off-the-shelf servos. The station ran the full sequence in its demonstration."
+  ],
+  facts: [["Overall envelope","85 × 70 × 32 cm"],["Base frame","40 × 40 mm profile"],["Cutter","Tool steel, 2 synced steppers"],["Context","Academic research project"]],
+  tags: ["Machine design","Battery recycling","Low-cost actuation","Custom grippers","Inert-chamber operation"],
+  model: "models/battery.gz", manifest: "models/battery.json",
+  video: ["vid/battery_station.mp4","img/battery_video_poster.jpg","The station running on the bench"],
+  views: [["img/battery_iso_top_right.jpg","Isometric"],["img/battery_iso_top_left.jpg","Isometric, opposite side"],["img/battery_front.jpg","Front view"],["img/battery_top.jpg","Top view"]]
+}, {
+  id: "nitrk", title: "GPR antenna test-bed scanner, NIT Rourkela",
+  lead: "A gantry that moves a pair of GPR antennas over a 4 × 8 ft sand bed with buried targets, built for ground-penetrating radar experiments at NIT Rourkela.",
+  body: [
+    "The X axis is motorised by a lubrication-free igus lead screw, chosen because the sand bed makes the area dusty. The Y axis is moved by hand and slides on low-cost PTFE bushings directly on the aluminium profiles, avoiding heavy linear guides.",
+    "An inverted-T mount holds the two antennas and sets both their separation and their height above the sand. I designed the machine end to end; the controller board was by a colleague."
+  ],
+  facts: [["Test bed","4 × 8 ft, sand-filled"],["Footprint","2.6 × 1.9 m"],["X axis","igus lead screw, motorised"],["Y axis","Manual, PTFE bushings"]],
+  tags: ["Gantry design","Dust-tolerant drives","Low-cost guidance","Antenna positioning","Test fixtures"],
+  model: "models/nitrk.gz", manifest: "models/nitrk.json",
+  views: [["img/nitrk_iso_top_right.jpg","Isometric"],["img/nitrk_iso_top_left.jpg","Isometric, opposite side"],["img/nitrk_front.jpg","Front view"],["img/nitrk_top.jpg","Top view"]]
+}, {
+  id: "breast", title: "Breast cancer detection and treatment test setup",
+  lead: "A multi-axis positioning stage for an RF test setup that demonstrates 3D scanning to detect breast tumours, and pre-treatment procedures, designed and delivered in early 2026.",
+  body: [
+    "An X axis with 0 to 260 mm of travel moves the scan head to the left or right breast and makes fine adjustments for each person. A rotary stage on a harmonic drive turns the sensors through about 90 degrees to build a 3D scan.",
+    "Three vertical lead-screw axes, each driven by a NEMA 17 motor on its own guide rail, move the sensor pairs together. I designed the mechanical system; the RF system was developed by the research team."
+  ],
+  facts: [["X travel","0–260 mm"],["Rotary coverage","~90°"],["Rotary accuracy","~20 arc-minutes"],["Vertical accuracy","0.1 mm"],["Status","Delivered, 2026"]],
+  tags: ["Medical device","Precision motion","Harmonic drive","Lead-screw axes","Compact packaging"],
+  video: ["vid/breast_run.mp4","img/breast_run_poster.jpg","The setup running: rotary stage and vertical axes in motion"],
+  model: "models/breast.gz", manifest: "models/breast.json",
+  views: [["img/breast_iso_top_right.jpg","Isometric"],["img/breast_iso_top_left.jpg","Isometric, opposite side"],["img/breast_front.jpg","Front view"],["img/breast_top.jpg","Top view"]]
+}, {
+  id: "pura", title: "PURA concrete GPR scanner",
+  lead: "A hand-pushed ground-penetrating radar unit for inspecting concrete, built as an in-house prototype for Aavrtti with the antenna pair carried on a fully adjustable frame.",
+  body: [
+    "Both antennas can be adjusted for height and for separation, and an absorber between them cuts crosstalk. The whole frame can also be raised or lowered to set the stand-off from the surface.",
+    "It rolls on four light, bearing-less, low-friction wheels; one drives an encoder that triggers each radar scan as the unit moves. Apart from the wheels, knobs and fasteners, every part is 3D printed and mounted on aluminium extrusion, so the design is easy to change."
+  ],
+  facts: [["Overall envelope","26 × 25 × 18 cm"],["Assembly","124 component instances"],["Build","3D printed on 20 × 20 profile"],["Status","In-house prototype"]],
+  tags: ["Product design","Design for 3D printing","Adjustable fixtures","Encoder-triggered scanning","Crosstalk absorber"],
+  model: "models/pura.gz", manifest: "models/pura.json",
+  views: [["img/pura_iso_top_right.jpg","Isometric"],["img/pura_iso_top_left.jpg","Isometric, opposite side"],["img/pura_front.jpg","Front view"],["img/pura_top.jpg","Top view"]]
+}, {
+  id: "wcr4", title: "SCALER wall-climbing NDT robot",
+  lead: "A purely suction-based wall-climbing robot that carries ultrasonic thickness probes and sticks to ferrous and non-ferrous surfaces alike, including curved walls down to 1 m diameter.",
+  body: [
+    "A centrifugal fan holds the robot to the wall by negative pressure alone, with no magnets, so it works on steel, aluminium, FRP, concrete and glass. Two belt tracks on side plates drive it with skid steering. The body and side plates are SLS printed, and an aluminium-profile spine carries the payload.",
+    "Four UT probes and a line laser mount at the rear on an adjustable rail. The control and pressure-sensor boards sit inside the sealed top case, with a waterproof connector for power and data."
+  ],
+  facts: [["Overall envelope","36 × 33 × 16 cm"],["Payload","Up to 5 kg"],["Speed","20 cm/s"],["Surfaces","Ferrous and non-ferrous"],["Curvature","Down to 1 m diameter"]],
+  tags: ["Mobile robotics","Suction adhesion","SLS-printed structure","Sensor integration","Design for field service"],
+  video: ["vid/scaler_anim.mp4","img/scaler_anim_poster.jpg","Animation: SCALER scanning the wall of a storage tank"],
+  model: "models/wcr4.gz", manifest: "models/wcr4.json",
+  views: [["img/wcr4_photo_1.jpg","Built robot with UT probe holder","photo"],["img/wcr4_iso_top_right.jpg","Isometric"],["img/wcr4_iso_top_left.jpg","Isometric, opposite side"],["img/wcr4_front.jpg","Front view"],["img/wcr4_top.jpg","Top view"]]
+}, {
+  id: "dds", title: "12-channel 434 MHz frequency phase controller",
+  lead: "A two-part sheet-metal enclosure for a 12-channel frequency and phase controller, with all twelve RF outputs on the front panel.",
+  body: [
+    "The case is a powder-coated, two-part sheet-metal design, designed with full sheet-metal practice: bend allowances, reliefs, flanges and fastening for folded sheet. Three boards, one master and two slaves, sit side by side on standoffs on the base plate. Twisted-pair harnesses and bulkhead adapters bring the twelve channels out to N-type connectors along the front.",
+    "The front panel also carries the power switch and a USB-C port. At the rear, a DC input and two 30 mm fans pull air through the side vents across the boards. I designed the enclosure and internal layout; the boards were designed by a colleague."
+  ],
+  facts: [["Overall envelope","51 × 39 × 8 cm"],["Enclosure","2-part sheet metal"],["RF ports","12 × N-type"],["Cooling","2 × 30 mm fans + side vents"]],
+  tags: ["Sheet-metal design","Electronic enclosure design","Thermal management","Harness routing","Design for assembly"],
+  model: "models/dds.gz", manifest: "models/dds.json",
+  views: [["img/dds_photo_front.jpg","Built unit, front panel","photo"],["img/dds_photo_rear.jpg","Built unit, rear and side","photo"],["img/dds_photo_open.jpg","Assembly with the lid off","photo"],["img/dds_iso_top_right.jpg","Isometric"],["img/dds_iso_top_left.jpg","Isometric, opposite side"],["img/dds_front.jpg","Front view"],["img/dds_top.jpg","Top view"]]
+}, {
+  id: "pa", title: "RF power amplifier housing",
+  lead: "A two-part CNC-machined aluminium housing for an RF power amplifier, with its control board mounted outside the enclosed body.",
+  body: [
+    "The base is machined from solid aluminium and pocketed to hold the amplifier electronics, and a 4 mm plate closes it as the lid. The RF input and output connectors sit at opposite ends.",
+    "The control board is deliberately mounted on the outside wall, so the microcontroller stays clear of the RF section to avoid EMI and EMC problems. It supplies power and control to the amplifier and carries the USB-C port and programming header. I designed the housing and layout; the electronics were designed by a colleague."
+  ],
+  facts: [["Overall envelope","33 × 10 × 3 cm"],["Housing","2-part CNC aluminium"],["Lid","4 mm plate"],["RF connectors","SMA in, N-type out"]],
+  tags: ["CNC machining design","Electronic enclosure design","EMI-aware layout","Aluminium housing","Design for assembly"],
+  model: "models/pa.gz", manifest: "models/pa.json",
+  views: [["img/pa_photo_1.jpg","Built unit, control-board side","photo"],["img/pa_photo_2.jpg","Built unit, full length","photo"],["img/pa_iso_top_right.jpg","Isometric"],["img/pa_iso_top_left.jpg","Isometric, opposite side"],["img/pa_front.jpg","Side view"],["img/pa_top.jpg","Top view"]]
+}, {
+  id: "bbb", title: "BeagleBone controller and HMI enclosure",
+  lead: "A two-part, multi-colour 3D-printed enclosure for a client’s BeagleBone Black and custom shield, designed to look clean, stay cool and show its status lights.",
+  body: [
+    "The black base holds the BeagleBone, with cut-outs for the Ethernet, power and USB ports at one end and angled slots along the sides for cooling. The white lid is fixed to it with four M3 socket-head screws.",
+    "Instead of holes for the LEDs, the lid is printed very thin over each light, so the light shows through when the unit is on and the panel looks solid when it is off. The ARCI lettering and the channel numbers 1 to 5 are printed in a second colour, and a recess at the back lets the wiring connectors exit flush with the top."
+  ],
+  facts: [["Overall envelope","9.3 × 6.1 × 4.2 cm"],["Build","2-part multi-colour FDM"],["Electronics","BeagleBone Black + custom shield"],["Client","ARCI"]],
+  tags: ["Product design","Design for 3D printing","Multi-colour printing","Light-through thin walls","Enclosure design"],
+  model: "models/bbb.gz", manifest: "models/bbb.json",
+  views: [["img/bbb_photo_1.jpg","Built unit, side vents","photo"],["img/bbb_photo_2.jpg","Built unit, port end","photo"],["img/bbb_photo_3.jpg","Built unit, connector end","photo"],["img/bbb_photo_4.jpg","Built unit, panel","photo"],["img/bbb_iso_top_right.jpg","Isometric"],["img/bbb_iso_top_left.jpg","Isometric, opposite side"],["img/bbb_front.jpg","Front view"],["img/bbb_top.jpg","Top view"]]
+}];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const main = document.getElementById("work");
+main.innerHTML = PROJECTS.map((p, n) => `
+<section class="proj" id="${p.id}">
+  <div class="wrap phead">
+    <div><span class="idx mono">${String(n + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span><h2>${esc(p.title)}</h2></div>
+    <p>${esc(p.lead)}</p>
+  </div>
+  <div class="stage" id="st-${p.id}"><div class="load" id="ld-${p.id}">Loading model…</div>
+    <div class="vlabel">Drag to rotate · scroll or pinch to zoom</div>
+    <div class="ctl"><button type="button" id="sp-${p.id}" aria-pressed="true">Auto-rotate</button><button type="button" id="rs-${p.id}">Reset</button></div>
+  </div>
+  <div class="wrap">
+    <div class="pbody">
+      <div>${p.body.map(t => `<p>${esc(t)}</p>`).join("")}<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      <dl class="spec">${p.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>
+    </div>
+    ${p.video ? `<figure class="pvid"><video data-src="${esc(p.video[0])}" poster="${esc(p.video[1])}" controls muted loop playsinline preload="auto" aria-label="${esc(p.title)}: ${esc(p.video[2])}"></video><figcaption>${esc(p.video[2])}</figcaption></figure>` : ""}
+    <div class="vhead"><span class="lbl">Views</span><div class="nav2"><button type="button" data-g="${p.id}" data-d="-1" aria-label="Previous view">‹</button><button type="button" data-g="${p.id}" data-d="1" aria-label="Next view">›</button></div></div>
+    <div class="gal" id="gal-${p.id}" tabindex="0">${p.views.map(v => `<figure${v[2]?' class="photo"':''}><img src="${esc(v[0])}" alt="${esc(p.title)}: ${esc(v[1])}" loading="lazy"><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>
+  </div>
+</section>`).join("");
+
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const v = e.target; vio.unobserve(v);
+  const src = v.dataset.src;
+  if (!src.endsWith(".txt")) { v.src = src; v.load(); return; }
+  fetch(src).then(r => { if (!r.ok) throw 0; return src.endsWith(".txt") ? r.text() : r.arrayBuffer(); })
+    .then(d => typeof d === "string" ? Uint8Array.from(atob(d.trim()), c => c.charCodeAt(0)) : d)
+    .then(b => { v.src = URL.createObjectURL(new Blob([b], {type: "video/mp4"})); v.load(); })
+    .catch(() => { const f = v.closest("figure").querySelector("figcaption"); if (f) f.textContent += " (video could not load)"; });
+}), {rootMargin: "600px"});
+document.querySelectorAll("video[data-src]").forEach(v => vio.observe(v));
+function scrollGal(id, d) {
+  const g = document.getElementById("gal-" + id), w = g.firstElementChild ? g.firstElementChild.getBoundingClientRect().width + 12 : 300;
+  g.scrollBy({left: d * w, behavior: "smooth"});
+}
+document.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => scrollGal(b.dataset.g, +b.dataset.d)));
+document.querySelectorAll(".gal").forEach(g => g.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { scrollGal(g.id.slice(4), 1); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { scrollGal(g.id.slice(4), -1); e.preventDefault(); }
+}));
+
+async function viewer(p) {
+  const st = document.getElementById("st-" + p.id), ld = document.getElementById("ld-" + p.id);
+  if (!window.THREE || !THREE.OrbitControls) { ld.textContent = "3D viewer could not load. The views below show the design."; return; }
+  let man, buf;
+  try {
+    man = await (await fetch(p.manifest)).json();
+    const r = await fetch(p.model), total = +r.headers.get("Content-Length") || 0, rd = r.body.getReader(), chunks = []; let got = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+      ld.textContent = "Loading model… " + (total ? Math.round(100 * got / total) + " %" : Math.round(got / 1024) + " KB"); }
+    const raw = new Uint8Array(got); let o = 0; for (const c of chunks) { raw.set(c, o); o += c.length; }
+    let u = raw;
+    if (p.model.endsWith(".txt")) { const bin = atob(new TextDecoder().decode(raw)); u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); }
+    buf = (u[0] === 0x1f && u[1] === 0x8b)
+      ? await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()
+      : u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
+  } catch (e) { ld.textContent = "Model could not load. The views below show the design."; return; }
+  const dark = () => matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark";
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+  st.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2d32, 0.55));
+  const rim = new THREE.DirectionalLight(0xffffff, 0.4); rim.position.set(-1.5, 2.5, -3); scene.add(rim);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(2, 3, 2); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.22); fill.position.set(-2, 1, -2); scene.add(fill);
+  const grp = new THREE.Group(); scene.add(grp);
+  const meshes = [];
+  for (const m of man.parts) {
+    const g = new THREE.BufferGeometry();
+    const qi = new Int16Array(buf, m.vo, m.vn * 3), qn = new Int8Array(buf, m.no, m.vn * 3);
+    const pos = new Float32Array(m.vn * 3), nor = new Float32Array(m.vn * 3);
+    for (let k = 0; k < pos.length; k++) { pos[k] = qi[k] / man.q; nor[k] = qn[k] / 127; }
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+    g.setIndex(new THREE.BufferAttribute(m.ib === 2 ? new Uint16Array(buf, m.io, m.inn) : new Uint32Array(buf, m.io, m.inn), 1));
+    g.computeBoundingBox();
+    const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: m.c, roughness: 0.62, metalness: 0.08, side: THREE.DoubleSide}));
+    const c = new THREE.Vector3(); g.boundingBox.getCenter(c); mesh.userData.c = c;
+    grp.add(mesh); meshes.push(mesh);
+  }
+  const box = new THREE.Box3().setFromObject(grp), ctr = new THREE.Vector3(), sz = new THREE.Vector3();
+  box.getCenter(ctr); box.getSize(sz);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(Math.max(sz.x, sz.z) * 0.56, 48), new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: 0.35}));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = box.min.y - 0.002; scene.add(shadow);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.enablePan = false; ctl.enableZoom = true; ctl.zoomSpeed = 0.8; ctl.target.copy(ctr);
+  const dir = new THREE.Vector3(0.62, 0.5, 0.6).normalize();
+  const corners = []; for (let i = 0; i < 8; i++) corners.push(new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
+  const fitDist = () => {  // smallest distance where every corner of the model, at any turn angle, stays inside the frame
+    const r = Math.hypot(sz.x, sz.z) / 2, test = [];
+    for (let a = 0; a < 8; a++) { const t = a / 8 * Math.PI * 2; for (const y of [box.min.y, box.max.y]) test.push(new THREE.Vector3(ctr.x + r * Math.cos(t), y, ctr.z + r * Math.sin(t))); }
+    let lo = 0.1, hi = 50;
+    for (let k = 0; k < 40; k++) { const d = (lo + hi) / 2; cam.position.copy(ctr).addScaledVector(dir, d); cam.lookAt(ctr); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      const ok = test.every(c => { const q = c.clone().project(cam); return Math.abs(q.x) < 0.92 && Math.abs(q.y) < 0.86 && q.z < 1; });
+      if (ok) hi = d; else lo = d; }
+    return hi;
+  };
+  const home = () => { const d = fitDist(); ctl.minDistance = d * 0.2; ctl.maxDistance = d * 1.8; cam.position.copy(ctr).addScaledVector(dir, d); ctl.target.copy(ctr); ctl.update(); };
+  home();
+  const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sp = document.getElementById("sp-" + p.id); let spin = motionOK; sp.setAttribute("aria-pressed", spin);
+  ctl.autoRotate = spin; ctl.autoRotateSpeed = 1.2;
+  sp.addEventListener("click", () => { spin = !spin; ctl.autoRotate = spin; sp.setAttribute("aria-pressed", spin); });
+  document.getElementById("rs-" + p.id).addEventListener("click", home);
+  renderer.domElement.addEventListener("pointerdown", () => { if (spin) { spin = false; ctl.autoRotate = false; sp.setAttribute("aria-pressed", false); } });
+  const fit = () => { const w = st.clientWidth, h = st.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  let first = true;
+  const ro = new ResizeObserver(() => { fit(); if (first) { first = false; home(); } else { const keep = cam.position.clone(), k = keep.distanceTo(ctl.target) / (ctl.maxDistance / 1.8); const d = fitDist(); ctl.minDistance = d * 0.2; ctl.maxDistance = d * 1.8; const v = keep.sub(ctl.target).setLength(d * k); cam.position.copy(ctl.target).add(v); ctl.update(); } }); ro.observe(st); fit();
+  ld.remove();
+  let vis = true; const io = new IntersectionObserver(e => { vis = e[0].isIntersecting; }); io.observe(st);
+  (function loop() { requestAnimationFrame(loop); if (!vis) return; ctl.update(); renderer.render(scene, cam); })();
+}
+PROJECTS.forEach(p => {
+  const st = document.getElementById("st-" + p.id);
+  const lz = new IntersectionObserver(e => { if (e[0].isIntersecting) { lz.disconnect(); viewer(p); } }, {rootMargin: "400px"});
+  lz.observe(st);
+});
+}
+</script>
+</body>
+</html>
